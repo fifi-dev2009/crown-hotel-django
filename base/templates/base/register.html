@@ -1,0 +1,25 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<div class="signin-form">
+    <h2>Create Your Account </h2>
+    <form action="" method="POST">
+    {% csrf_token %}
+    <input type="text" name="username" placeholder="Username">
+    <input type="email" name="email" placeholder="Email">
+    <input type="password" name="password" placeholder="Password" >
+
+    <button type="submit">Register</button>
+
+</form>
+</div>
+
+<p>Already have account <a href="{% url 'login' %}">Login</a></p>
+
+{% if messages%}
+    {% for message in messages %}
+    <p>{{message}}</p>
+    {% endfor%}
+{% endif%}
+
+{% endblock %}

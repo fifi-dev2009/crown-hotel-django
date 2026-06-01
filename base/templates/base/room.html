@@ -1,0 +1,174 @@
+{% extends 'main.html' %}
+{% load static%}
+
+{% block title %}Rooms & Suite{% endblock %}
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/room.css' %}">
+{% endblock %}
+
+{% block content %}
+
+
+<section class="page-hero">
+   <div class="page-bg"></div>
+   <div class="page-content">
+      <span class="eyebrow">Exquisite & Luxurious</span>
+      <h1>Rooms & Suites</h1>
+      <p>Choose from our handcrafted collection of rooms and suites, each designed for comfort, style, and an unforgettable stay.</p>
+   </div>
+</section>
+
+<div class="breadcrumb">
+   <a href="{% url 'home' %}">Home</a>
+   <span class="bc-step">></span>
+   <span>Rooms & Suites</span>
+</div>
+
+<div class="booking-strip">
+   <form action="{% url 'room' %}" method="GET" class="booking-strip-inner">
+      {% csrf_token%}
+     
+          <div class="bs-field">
+           <div class="bs-label">Check-In</div>
+           <div class="bs-value"><input type="date" name="check_in" value="{{request.GET.check_in}}"></div>  
+          </div> 
+
+          <div class="bs-field">
+           <div class="bs-label">Check-Out</div>
+           <div class="bs-value"><input type="date" name="check_out" value="{{request.GET.check_out}}"></div>
+          </div>
+
+          <div class="bs-field">
+            <div class="bs-label">Guests</div>
+           <div class="bs-value">
+            <select >
+               <option>1 Guest</option>
+               <option selected>2 Guests</option>
+               <option>3 Guests</option>
+               <option>4 Guests</option>
+           </select>
+           </div>
+          </div>
+
+          <div class="bs-field">
+            <div class="bs-label">Room Type</div>
+            <div class="bs-value"><select >
+               <option>Any Type</option>
+               <option >Standard</option>
+               <option >Deluxe</option>
+               <option >Suite</option>
+            </select></div>
+          </div>
+
+      
+      <div>
+         <button type="submit" class="bs-btn">Check Availability</button>
+      </div>
+
+   </form>
+</div>
+
+<main class="rooms-main"> 
+   {% if rooms %}
+   <div class="room-grid">  
+      {% for room in rooms %}
+      {%with primary=room.images.filter|first%}
+
+         <div class="room-card reveal">
+
+            <div class="room-img">
+                  <div class="room-img">
+                     {% if room.images.all %}
+                         <img src="{{room.images.filter.first.image.url}}" alt="{{room.name}}">
+                     {% endif %}
+                         
+                  </div>
+                  {% if room.is_featured %}
+                    <div class="room-img-badge" >Most Popular</div>
+                  {%else%}
+                     <div class="room-img-badge" style="background: linear-gradient(135deg,#8a6a2e,#b8975a);">Available</div>
+                  {%endif%}
+
+                  {%if room.images.count > 1 %}
+                  <div class="room-img-gallery">
+                     {%for img in room.images.all|slice:"2" %}
+                        <div class="room-thumb" onclick="swapImg()"><img src="{{img.image.url}}" alt="IMAGE"></div>
+                       </div>
+                     {% endfor %}
+                  </div>
+                  {%endif%}
+            </div>
+
+         
+            <div class="room-body">
+               <div class="room-card-top">
+                  <div class="room-rating">
+                     <i class="fa-solid fa-star" style="color: gold;"></i><i class="fa-solid fa-star" style="color: gold;"></i><i class="fa-solid fa-star" style="color: gold;"></i><i class="fa-solid fa-star" style="color: gold;"></i><i class="fa-solid fa-star" style="color: gold;"></i>
+                  
+                     <span class="rating-num">4.8</span>
+                     <span class="rating-review">(124 reviews)</span>
+                  </div>
+                  <h2>{{room.name}}</h2>
+                  <p>{{room.description}}</p>
+               </div>  
+               <div class="room-amenities">
+                     
+                     {% for amenity in room.amenities.all %}
+                        {% if not amenity.is_core %}
+                           <div class="amenity-chip">
+                              <li>{{amenity.name}}</li>
+                           </div>    
+                        {% endif%}
+                     {% endfor%}
+               </div> 
+               <div class="room-specs">
+                  <div class="rspec"><i class="fa-solid fa-ruler-combined" style="color:#cead78"></i>Room size <strong>32 m</strong></div>
+                  <div class="rspec"><i class="fa-solid fa-bed" style="color: #cead78;"></i> <strong>King Bed</strong></div>
+                  <div class="rspec"><i class="fa-solid fa-user" style="color: #cead78;"></i>Up to <strong>2 Guests</strong></div>
+                  <div class="rspec"><i class="fa-solid fa-smoking" style="color: #cead78;"></i> <strong>Non-smoking</strong></div>
+               </div>  
+               <div class="room-card-bottom">
+                  <div class="room-price-wrap">
+                     <div class="room-from">From</div>
+                     <div class="room-price">&#8358;{{room.price}}</div>
+                     <div class="room-per">per night, incl. taxes</div>
+                  </div>
+                  <div class="room-cta">
+                     <a href="{% url 'book-room' room.id %}" class="btn-outline-dark">Book Now</a>
+                     <a href="{% url 'room-detail' room.id  %}" class="btn-gold">View Details</a>
+                  </div>
+               </div>              
+            </div>
+         </div>
+
+  
+      {% endwith%}
+      {%endfor%}
+   {%endif%}
+   </div>           
+   <div class="pagination">
+      <div class="pg-btn active">1</div>
+      <div class="pg-btn">2</div>
+      <div class="pg-btn">3</div>
+      <div class="pg-btn">></div>
+   </div>
+</main>
+
+
+
+</div>
+{% endblock %}
+{% block footer%}
+
+<div class="mini-footer">&copy; <span id="year"></span> Crown Hotel. <a href="#">Privacy Policy</a> <a href="#">Terms</a> <a href="{% url 'home' %}">Back to home</a>
+    
+
+   <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+   </script>
+
+{% endblock%}
+
+

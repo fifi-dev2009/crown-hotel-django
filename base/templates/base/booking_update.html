@@ -1,0 +1,29 @@
+<h2>Edit Booking</h2>
+<div>
+    <form  method="POST">
+        {% csrf_token %}
+        {% if user.is_authenticated %}
+            <!--Logged in user-->
+            <p>Welcome {{user.username}}</p>
+        {% else %}
+            {{bookings.guest_name.label_tag}}
+            {{bookings.guest_name}}
+            
+            {{bookings.guest_email.label_tag}}
+            {{bookings.guest_email}}
+        {% endif %}
+
+        {{bookings.room.label_tag}}
+        {{bookings.room}}
+
+        {{bookings.check_in.label_tag}}
+        {{bookings.check_in}}
+
+        {{bookings.check_out.label_tag}}
+        {{bookings.check_out}}
+      
+
+        <button type="submit">Update Booking</button>
+    </form>
+
+    <a href="{% url 'booking-list' %}">Back to Bookings</a>

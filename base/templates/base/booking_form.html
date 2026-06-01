@@ -1,0 +1,57 @@
+{% extends 'main.html' %}
+{% loadstatic % }
+{% block content %}
+<div class="breadcrumb" style="padding-top: 90px;">
+    <a href="{% url 'home' %}">Home</a><span class="bc-step">></span>
+    <a href="{% url 'room' %}">Rooms</a><span class="bc-step">></span>
+    <a href="{% url 'room-detail' room.id%}">{{room.name}}</a><span class="bc-step">></span><span>Book</span>
+</div>
+
+<div style="max-width: 1100px;margin: 0 auto;padding: 48px 56px;display: grid;grid-template-columns: 1fr 360px; gap: 48px;align-items: start;">
+    <div>
+        <div style="margin-bottom: 32px;">
+            <span class="eyebrow">Complete Your Reservations</span>
+            <h1 style="font-family: var(--serif);font-size: clamp(28px, 3vw, 40px);font-weight: 400;color: var(--dark);margin-top: 8px;">{{room.name}}</h1>
+        </div>
+    </div>
+
+    <div style="display: flex;gap: 0;margin-bottom: 40px;background: var(--cream);padding: 4px;border: 1px solid var(--cream-3);">
+        <div style="flex: 1;padding: 12px;text-align: center;text-transform: uppercase;font-size: 11px;letter-spacing: 1.5px;font-weight: 700;color: var(--gold);background: #fff;">1. Stay Details</div>
+        <div style="flex: 1;padding: 12px;text-align: center;text-transform: uppercase;font-size: 11px;letter-spacing: 1.5px; font-weight: 600;color: var(--text-light);" >2. Review & Pay</div>
+    </div>
+    <form id="booking-form" method="POST">
+        {% csrf_token %}
+        <div style="background: #fff;border: 1px solid var(--cream-3);padding: 28px; margin-bottom: 20px;">
+            <h3 style="font-family: var(--serif); font-size: 20px; font-weight: 500;margin-bottom: 20px;color: var(--dark);">Stay Dtaes</h3>
+            <div style="display: grid;grid-template-columns: repeat(2, 1fr); gap:16px">
+                <div class="input-group">
+                    <label for="{{bookings.check_in.id_for_label}}" class="input-label">Check In</label>
+                    {{bookings.check_in}}
+                    {% if bookings.check_in.errors%}
+                       <ul class="errorlist">{% for e in bookings.check_in.errors %} <li style="font-size: 11px; color: #e53e3e;">{{e}}</li>{%endfor%} </ul>
+                    {%endif%}
+                </div>
+
+                <div class="input-group">
+                    <label for="{{bookings.check_out.id_for_label}}" class="input-label">Check Out</label>
+                    {{bookings.check_out}}
+                    {% if bookings.check_out.errors%}
+                       <ul class="errorlist">{% for e in bookings.check_out.errors %} <li style="font-size: 11px; color: #e53e3e;">{{e}}</li>{%endfor%} </ul>
+                    {%endif%}
+                </div>
+            </div>
+
+            <div style="background: var(--cream); border: 1px solid var(--cream-3); padding: 12px 16px; font-size: 13px; color: var(--text-mid); margin-top: 8px;" id="nights-info">Select dates to see your stay duration</div>
+        </div>
+         
+      
+
+       
+    </form>
+
+    
+
+</div>
+
+
+{% endblock %}

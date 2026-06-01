@@ -1,0 +1,6 @@
+distlib==0.4.0
+filelock==3.25.2
+pillow==12.2.0
+platformdirs==4.9.4
+python-discovery==1.2.0
+virtualenv==21.2.0

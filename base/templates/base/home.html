@@ -1,0 +1,213 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block content%}
+
+<section id="home" class="hero">
+   <div class="hero-text">
+      <h1>Hi <span>{{user.username}}</span>,Welcome to {{hotel_name}}</h1>
+      <p>Experience luxury and comfort like never before designed for your relaxation</p>
+
+      <a href="{% url 'room' %}" class="btn-primary" style="margin-top: 12px;"> <i class="fa-regular fa-calendar-days " style="color: white;"></i> Book Now</a>
+
+   </div>
+
+   
+
+</section>
+<section class="feature-section">
+
+   <div class="features">
+      <div class="feature reveal">
+         <p><i class="fa-solid fa-location-dot" style="color: #cead78; font-size: 2.0rem;"></i></p>
+         <h3>Prime Location</h3>
+         <p>Located in the city's heart for easy access and convenience</p>
+      </div>
+      <div class="feature reveal">
+         <p><i class="fa-solid fa-bed" style="color: #cead78; font-size: 2.0rem;"></i></p>
+         <h3>Luxurious, modern and comfortable</h3>
+         <p>Experience a luxurious, modern, and fully equiped space for comfort</p>
+      </div>
+      <div class="feature reveal">
+         <p><i class="fa-solid fa-users" style="color: #cead78; font-size: 2.0rem;"></i></p>
+         <h3>Friendly and welcoming staff</h3>
+         <p>Our friendly and welcoming staffs are always ready to serve you</p>
+      </div>
+      <div class="feature reveal">
+         <p><i class="fa-solid fa-tag" style="color: #cead78; font-size: 2.0rem;"></i></p>
+         <h3>Best Prices and great offers</h3>
+         <p>Enjoy unbeatable prices with fantastic offers tailored just for you </p>
+      </div>
+   </div>
+</section>
+
+<section id="about" class="about">
+   <div class="about-inner">
+      <div class="about-images reveal">
+         <img src="{% static 'images/doublede.jpg' %}" alt="About-Image1" class="img1">
+         <img src="{% static 'images/king.jpg'%}" alt="" class="img2">
+      </div>
+      <div class="about-year-badge">
+         <strong>15+</strong>
+         <span>Years of Excellence</span>
+      </div>
+
+      <div class="about-text reveal">
+
+        <span class="eyebrow">About {{hotel_name}}</span>
+        <h2>Luxury hotel in the heart of the city</h2>
+        <div class="about-divider"></div>
+        <p>Experience unmatched luxury and comfort. </p>
+        <p>
+          Our rooms are designed to give you a premium stay with word-class facilities. Lorem ipsum dolor, sit amet consectetur adipisicing elit. Aliquam omnis quod eius  perspiciatis iusto, illo quo fugit sapiente odio.
+        </p>
+        <a href="{% url 'room' %}" class="btn-primary" style="margin-top: 12px;">Explore Rooms <i class="fa-solid fa-arrow-right-long"></i></a>
+
+        <div class="review-badges">
+           <div class="review-item">
+              <div class="rbi-logo b">Booking</div>
+              <div class="rbi-info">
+                <strong>4.9/5 <i class="fa-solid fa-star"></i> Excellent</strong>
+                <span>3.5k Reviews</span>
+              </div>
+            </div>
+            <div class="review-item">
+               <div class="rbi-logo t">TripAdvisor</div>
+               <div class="rbi-info">
+                 <strong>4.8/5 <i class="fa-solid fa-star"></i> Excellent</strong>
+                 <span>2.8k Reviews</span>
+               </div>
+            </div>
+            <div class="review-item">
+               <div class="rbi-logo g">Google</div>
+               <div class="rbi-info">
+                 <strong>4.7/5 <i class="fa-solid fa-star"></i> Very Good</strong>
+                 <span>4.9k Reviews</span>
+               </div>
+            </div>
+         </div>
+      </div>
+
+
+   
+   
+   </div>
+
+
+</section>
+<section class="stats">
+   <div class="stats-grid">
+      <div class="stat-item reveal">
+         <div class="stat-number">500 <span>+</span></div>
+         <div class="stat-label">Happy Guests</div>
+      </div>
+      <div class="stat-item reveal">
+         <div class="stat-number">10 <span>+</span></div>
+         <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div class="stat-item reveal">
+         <div class="stat-number">4.9<span><i class="fa-solid fa-star"></i></span></div>
+         <div class="stat-label">Average Rating</div>
+      </div>
+      <div class="stat-item reveal">
+         <div class="stat-number">24 <span>/7</span></div>
+         <div class="stat-label">Guest Service</div>
+      </div>
+   </div>
+</section>
+<section class="rooms" id="room">
+   <div class="section-header reveal">
+      <span class="section-label">Room & Suite Collection</span>
+      <h2 > Find your perfect room</h2>
+  
+   </div>
+   <div class="room-grid">
+      {% for room in rooms %}
+      <div class="room-card">
+        {% with img=room.images.first %}
+           {% if img %}
+            <div class="room-card-img">
+               <img src="{{img.image.url}}" alt="{{room.name}}">
+               <div class="room-badge">Available</div>
+            </div>
+           {% endif %}
+        {% endwith %}
+        <div class="room-overlay">
+           <h3>{{room.name}}</h3>
+           <div class="room-type">{{room.category}}</div>
+           <div class="room-price"><span class="amount">&#8358;{{room.price}}</span><span class="per">/ night </span></div>
+
+           <div class="room-actions">
+              <a href="{% url 'book-room' room.id %}" class="btn-sm-outline">Book Now</a>
+              <a href="{% url 'room-detail' room.id  %}" class="btn-sm-gold">View Details</a>
+           </div>
+        </div>
+
+      </div>
+      {% endfor %}
+
+   </div>
+   <div class="rooms-footer">
+       <a href="{% url 'room' %}">View all rooms <i class="fa-solid fa-arrow-right-long"></i></a> 
+   </div>
+</section>
+
+<section class="gallery" id="gallery">
+   <div class="gallery-title reveal">
+      <span class="eyebrow">A Visual Journey</span>
+      <h2>Experience {{hotel_name}} Hotel</h2>
+   </div>
+   <div class="gallery-scroll">
+      <div class="gallery-item">
+         <img src="{% static 'images/recept.jpg' %}" alt="">
+         <div class="item-overlay"><span>Resturant</span></div>
+      </div>
+      <div class="gallery-item">
+         <img src="{% static 'images/lounge.jpg' %}" alt="lounge">
+         <div class="item-overlay"><span>Lounge</span></div>
+      </div>
+      <div class="gallery-item">
+         <img src="{% static 'images/pool.jpg' %}" alt="Pool Area">
+         <div class="item-overlay"><span>Pool</span></div>
+      </div>
+      <div class="gallery-item">
+         <img src="{% static 'images/spa.jpg' %}" alt="Spa service">
+         <div class="item-overlay"><span>Spa</span></div>
+      </div>
+      <div class="gallery-item">
+         <img src="{% static 'images/penthouse.jpg' %}" alt="suite room">
+         <div class="item-overlay"><span>Suite</span></div>
+      </div>
+      <div class="gallery-item">
+         <img src="{% static 'images/dining.jpg' %}" alt="Dining area">
+         <div class="item-overlay"><span>Dining</span></div>
+      </div>
+      <div class="gallery-item">
+         <img src="{% static 'images/reception.jpg' %}" alt="">
+         <div class="item-overlay"><span>Receptionist Desk</span></div>
+      </div>
+   </div>
+</section>
+
+<section class="testimonial" id="testimonials" >
+   <div class="section-header reveal">
+      <span class="eyebrow">Guest Reviews</span>
+      <h2>What Our Clients Say</h2>
+   </div>
+ 
+   <div class="review-grid">
+      {% for review in reviews %}
+            <div class="review-class">
+               <p><i class="fa-solid fa-star" style="color: gold;"></i><i class="fa-solid fa-star" style="color: gold;"></i><i class="fa-solid fa-star" style="color: gold;"></i><i class="fa-solid fa-star" style="color: gold;"></i><i class="fa-solid fa-star" style="color: gold;"></i></p>
+              <p class="testi-text">{{review.comment}}</p>
+              <div class="testi-name">
+                 {{review.user}}
+                 
+               </div>
+              
+           </div>
+      {% endfor %}
+   </div>
+</section>
+
+
+{% endblock %}

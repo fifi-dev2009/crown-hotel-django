@@ -1,0 +1,18 @@
+<h2>Booking Receipt</h2>
+
+
+{% if messages %}
+    {% for message in messages %}
+        <p style="color: green;">{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<p><strong>Name:</strong>{{booking.user.username}} | default: {{ booking.guest_name }}</p>
+<p><strong>Room:</strong> {{ booking.room.name }}</p>
+<p><strong>Check-in:</strong> {{ booking.check_in }}</p>
+<p><strong>Check-out:</strong> {{ booking.check_out }}</p>
+<p><strong>Status:</strong> {{ booking.status }}</p>
+
+<button onclick="window.print()">Print Receipt</button>
+<br><br>
+<a href="{% url 'booking-list' %}">View all Bookings</a>

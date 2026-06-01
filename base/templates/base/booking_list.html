@@ -1,0 +1,23 @@
+{% extends 'main.html' %}
+{% block content %}
+{% if user.is_authenticated %}
+<h2>WELCOME {{user.username}}</h2>
+<h3>Your Bookings</h3>
+{% for booking in bookings %}
+    <div>
+        <p><strong>Room: {{ booking.room.name }}</strong></p>
+        <p><strong>Status: {{ booking.status }}</strong></p>
+        <p>Check-in: {{ booking.check_in }}</p>
+        <p>Check-out: {{ booking.check_out }}</p>
+        <a href="{% url 'booking-detail' booking.id %}">View Details</a>
+        <br>
+        <a href="{% url 'update-booking' booking.id %}">Edit</a>
+        <br>
+        <a href="{% url 'cancel-booking' booking.id %}">Cancel</a>
+        <br>
+    </div>
+{% empty %}
+    <p>No bookings yet.</p>
+{% endfor %}
+{% endif%}
+{% endblock %}
